@@ -1,0 +1,45 @@
+# Smart Delivery Drone Path Finder - Simulation Requirements
+# Autonomous Flight Simulation with MAVLink compatibility
+
+# Core dependencies
+dronekit==2.9.2
+pymavlink==2.4.37
+dronekit-sitl==3.3.0
+pyserial==3.5
+numpy==1.24.3
+scipy==1.11.1
+
+# API and networking
+requests==2.31.0
+websockets==11.0.3
+aiohttp==3.8.5
+websocket-client==1.6.1
+
+# Configuration and utilities
+pyyaml==6.0.1
+python-dotenv==1.0.0
+click==8.1.7
+colorama==0.4.6
+
+# Data processing and visualization
+pandas==2.0.3
+matplotlib==3.7.2
+plotly==5.15.0
+
+# Logging and monitoring
+loguru==0.7.0
+psutil==5.9.5
+
+# Testing
+pytest==7.4.0
+pytest-asyncio==0.21.1
+pytest-mock==3.11.1
+
+# Development tools
+black==23.7.0
+flake8==6.0.0
+mypy==1.5.1
+
+# Optional: Real-time plotting
+# tkinter  # Usually included with Python
+# pygame==2.5.0  # For advanced visualization

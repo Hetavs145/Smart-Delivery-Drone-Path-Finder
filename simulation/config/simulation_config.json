@@ -1,0 +1,62 @@
+{
+  "connection_string": "tcp:127.0.0.1:5760",
+  "backend_url": "http://localhost:8080",
+  "websocket_url": "ws://localhost:8080/ws/telemetry",
+  "update_rate": 1.0,
+  "simulation_speed": 1.0,
+  "start_lat": 19.0760,
+  "start_lon": 72.8777,
+  "start_alt": 50.0,
+  "max_speed": 15.0,
+  "min_speed": 5.0,
+  "cruise_speed": 10.0,
+  "battery_drain_rate": 0.1,
+  "log_level": "INFO",
+  "drone_dynamics": {
+    "max_altitude": 120.0,
+    "min_altitude": 10.0,
+    "battery_capacity": 100.0,
+    "wind_resistance": 0.05,
+    "drift_factor": 0.02,
+    "altitude_variation": 5.0
+  },
+  "telemetry": {
+    "gps_accuracy": 1.0,
+    "signal_strength": 100,
+    "temperature_range": [20, 30],
+    "humidity_range": [40, 80],
+    "wind_speed_range": [0, 10]
+  },
+  "mission": {
+    "default_algorithm": "A*",
+    "waypoint_radius": 5.0,
+    "loiter_time": 0.0,
+    "optimization_enabled": true
+  },
+  "simulation_scenarios": {
+    "normal": {
+      "wind_speed": 2.0,
+      "temperature": 25.0,
+      "humidity": 60.0,
+      "battery_drain_rate": 0.1
+    },
+    "windy": {
+      "wind_speed": 8.0,
+      "temperature": 22.0,
+      "humidity": 70.0,
+      "battery_drain_rate": 0.15
+    },
+    "hot": {
+      "wind_speed": 1.0,
+      "temperature": 35.0,
+      "humidity": 80.0,
+      "battery_drain_rate": 0.12
+    },
+    "emergency": {
+      "wind_speed": 5.0,
+      "temperature": 28.0,
+      "humidity": 65.0,
+      "battery_drain_rate": 0.2
+    }
+  }
+}

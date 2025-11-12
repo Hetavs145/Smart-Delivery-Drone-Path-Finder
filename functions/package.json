@@ -1,0 +1,17 @@
+{
+  "name": "smart-delivery-drone-functions",
+  "version": "2.0.0",
+  "description": "Firebase Cloud Functions for Smart Delivery Drone Path Finder",
+  "main": "main.py",
+  "scripts": {
+    "serve": "functions-framework --target=main --port=8080",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "python": "3.9"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "private": true
+}

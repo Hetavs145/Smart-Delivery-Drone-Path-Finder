@@ -1,0 +1,28 @@
+# Firebase Cloud Functions - Python Pathfinding Engine
+# Smart Delivery Drone Path Finder
+
+# Core dependencies
+functions-framework==3.*
+firebase-admin==6.4.0
+
+# Pathfinding and graph algorithms
+networkx==3.2.1
+numpy==1.24.3
+scipy==1.11.4
+
+# Geospatial calculations
+geopy==2.4.0
+shapely==2.0.2
+
+# HTTP requests and utilities
+requests==2.31.0
+flask==3.0.0
+
+# Data processing
+pandas==2.1.4
+
+# Environment and configuration
+python-dotenv==1.0.0
+
+# CORS support
+flask-cors==4.0.0

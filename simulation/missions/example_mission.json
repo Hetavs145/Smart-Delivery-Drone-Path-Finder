@@ -1,0 +1,47 @@
+{
+  "id": "example_mission_001",
+  "name": "Mumbai Delivery Route",
+  "waypoints": [
+    {
+      "latitude": 19.0760,
+      "longitude": 72.8777,
+      "altitude": 50.0,
+      "speed": 10.0,
+      "loiter_time": 0.0,
+      "radius": 5.0
+    },
+    {
+      "latitude": 19.0780,
+      "longitude": 72.8790,
+      "altitude": 55.0,
+      "speed": 10.0,
+      "loiter_time": 2.0,
+      "radius": 5.0
+    },
+    {
+      "latitude": 19.0800,
+      "longitude": 72.8810,
+      "altitude": 60.0,
+      "speed": 12.0,
+      "loiter_time": 0.0,
+      "radius": 5.0
+    },
+    {
+      "latitude": 19.0820,
+      "longitude": 72.8820,
+      "altitude": 65.0,
+      "speed": 8.0,
+      "loiter_time": 5.0,
+      "radius": 10.0
+    }
+  ],
+  "algorithm": "A*",
+  "status": "planned",
+  "created_at": 1703123456.789,
+  "updated_at": 1703123456.789,
+  "description": "Example delivery mission in Mumbai with multiple waypoints",
+  "estimated_duration": 300,
+  "estimated_distance": 500,
+  "max_altitude": 65.0,
+  "min_altitude": 50.0
+}

@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read/write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Drones - public read, admin write
+    match /drones/{droneId} {
+      allow read: if true; // Anyone can see available drones
+      allow write: if request.auth != null && 
+        (resource.data.ownerId == request.auth.uid || 
+         request.auth.token.admin == true);
+    }
+    
+    // User-Drone bindings
+    match /user_drones/{bindingId} {
+      allow read, write: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+    }
+    
+    // Flight logs - users can only access their own
+    match /flight_logs/{logId} {
+      allow read, write: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+    }
+    
+    // Telemetry data - public read for real-time updates
+    match /telemetry/{telemetryId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Analytics - public read, authenticated write
+    match /analytics/{analyticsId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Pathfinding results - public read, authenticated write
+    match /pathfinding/{pathId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

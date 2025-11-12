@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+**/__pycache__/
+
+# Virtual environments
+venv/
+**/venv/
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs and temp
+logs/
+**/logs/
+*.log
+
+# Firebase cache
+.firebase/
+
+# Tooling/IDE
+.qodo/
+.vscode/
+.idea/

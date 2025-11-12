@@ -1,0 +1,39 @@
+{
+  "name": "smart-delivery-drone-backend-node",
+  "version": "1.0.0",
+  "description": "Node.js Backend for Smart Delivery Drone Path Finder with A* and Dijkstra algorithms",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node src/test-algorithms.js"
+  },
+  "keywords": [
+    "drone",
+    "pathfinding",
+    "astar",
+    "dijkstra",
+    "daa",
+    "algorithms",
+    "rest-api",
+    "websocket",
+    "firebase"
+  ],
+  "author": "Smart Delivery Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.1.0",
+    "firebase-admin": "^11.11.1",
+    "helmet": "^8.1.0",
+    "socket.io": "^4.8.1",
+    "uuid": "^9.0.1",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
