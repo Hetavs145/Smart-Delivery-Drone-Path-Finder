@@ -1,56 +1,36 @@
 /**
- * Simple Auth Middleware
- * Validates Firebase tokens sent from frontend
+ * Auth Middleware
+ * Verifies Firebase ID tokens sent from the frontend. No fallback: a token
+ * that fails signature verification is always rejected.
  */
+import { verifyFirebaseIdToken } from './verifyFirebaseToken.js';
+
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
 
 export async function authMiddleware(req, res, next) {
-    try {
-        const authHeader = req.headers.authorization;
-        
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
-            return res.status(401).json({
-                success: false,
-                error: 'No authorization token provided'
-            });
-        }
+    const authHeader = req.headers.authorization;
 
-        const token = authHeader.split('Bearer ')[1];
-
-        // For now, just extract user info from token
-        // Frontend handles actual Firebase verification
-        try {
-            // Simple JWT decode (no verification - frontend does that)
-            const parts = token.split('.');
-            if (parts.length !== 3) {
-                throw new Error('Invalid JWT format');
-            }
-            
-            const base64Url = parts[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const payload = JSON.parse(Buffer.from(base64, 'base64').toString());
-            
-            console.log('Auth middleware - Token payload:', payload);
-            
-            // Firebase tokens use 'sub' for user ID
-            req.user = {
-                uid: payload.sub || payload.user_id || payload.uid,
-                email: payload.email || payload.email_address
-            };
-
-            console.log('Auth middleware - Extracted user:', req.user);
-            next();
-        } catch (error) {
-            console.error('Auth middleware - Token parsing error:', error);
-            return res.status(401).json({
-                success: false,
-                error: 'Invalid token format'
-            });
-        }
-    } catch (error) {
-        console.error('Auth middleware error:', error);
-        return res.status(500).json({
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return res.status(401).json({
             success: false,
-            error: 'Authentication error'
+            error: 'No authorization token provided'
+        });
+    }
+
+    const token = authHeader.split('Bearer ')[1];
+
+    try {
+        const payload = await verifyFirebaseIdToken(token, FIREBASE_PROJECT_ID);
+        req.user = {
+            uid: payload.sub,
+            email: payload.email
+        };
+        next();
+    } catch (error) {
+        console.error('Auth middleware - token verification failed:', error.message);
+        return res.status(401).json({
+            success: false,
+            error: 'Invalid or expired authentication token'
         });
     }
 }

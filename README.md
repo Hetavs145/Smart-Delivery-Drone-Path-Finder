@@ -2,12 +2,29 @@
 
 **Advanced 3D Airspace Navigation System with Real-time PX4 SITL Integration**
 
-[![Production Ready](https://img.shields.io/badge/Status-Production%20Ready-success)](.)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Firebase](https://img.shields.io/badge/Firebase-Cloud%20Functions-orange)](.)
-[![PX4](https://img.shields.io/badge/PX4-SITL%20Simulation-green)](.)
 
 ---
+
+## ✅ **Implementation status**
+
+What's real and working today vs. what's still roadmap, so the phase list
+below isn't read as a claim that everything is built:
+
+- **Working now:** the frontend calls the real Node backend's `/api/flight/plan`
+  endpoint, which runs genuine A* and Dijkstra implementations (Haversine
+  distance/bearing, a real priority queue, real obstacle-avoidance against
+  no-fly-zone circles) and returns real computed distance, energy, time,
+  nodes-explored, and computation-time metrics. The drone animation flies
+  along those real waypoints; telemetry (speed, battery drain) is derived
+  from the mission's real distance/energy, not random noise.
+- **Not yet built:** Leaflet/OpenStreetMap map tiles (the airspace view is a
+  styled canvas HUD using real projected GPS coordinates, not a literal
+  map), live PX4 SITL control from the web UI, Firebase Auth-gated
+  start/pause/emergency-stop of a bound drone, Recharts analytics, and
+  CSV/PDF export. The backend has working code paths for several of these
+  (see `backend/src/middleware`, `backend/src/adapters`) but they aren't
+  wired to the deployed frontend yet.
 
 ## 🎯 **What is this?**
 
@@ -64,12 +81,13 @@ This is a **comprehensive drone delivery system** implementing the **10-Phase De
 - **Core:** Send waypoints to PX4 SITL, monitor telemetry in real-time
 - **Features:** Dynamic re-planning for obstacles and low battery scenarios
 
-### **Phase 4 — Live Visualization Layer**
+### **Phase 4 — Live Visualization Layer (partially built)**
 - **Goal:** Real-time flight dashboard with modern UI
-- **Core:** Leaflet + OpenStreetMap, animated drone tracking, telemetry dashboard
-- **Features:** Camera view window, mission progress, real-time status updates
+- **Built:** animated drone tracking along real computed waypoints on a
+  projected canvas HUD, live telemetry, mission progress
+- **Planned:** Leaflet + OpenStreetMap map tiles, camera view window
 
-### **Phase 5 — Post-Flight Analytics Layer**
+### **Phase 5 — Post-Flight Analytics Layer (planned)**
 - **Goal:** Analyze route efficiency & flight performance
 - **Core:** Store telemetry logs in Firebase Firestore, replay analysis
 - **Features:** Charts via Recharts, performance comparison, CSV/PDF export

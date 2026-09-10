@@ -20,7 +20,7 @@ export function setDroneManager(manager) {
  */
 router.post('/plan', async (req, res) => {
     try {
-        const { start_lat, start_lon, end_lat, end_lon, algorithm } = req.body;
+        const { start_lat, start_lon, end_lat, end_lon, algorithm, obstacles } = req.body;
 
         // Validate inputs
         if (!start_lat || !start_lon || !end_lat || !end_lon) {
@@ -43,7 +43,7 @@ router.post('/plan', async (req, res) => {
         const result = algorithmFunc(
             { lat: start_lat, lon: start_lon },
             { lat: end_lat, lon: end_lon },
-            []
+            Array.isArray(obstacles) ? obstacles : []
         );
 
         res.json(result);

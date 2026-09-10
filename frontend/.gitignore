@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vercel
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+!.env.example
